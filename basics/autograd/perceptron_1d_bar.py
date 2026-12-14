@@ -33,7 +33,7 @@ import matplotlib.pyplot as plt
 fig, ax = plt.subplots()
 
 ax.plot(x.detach().numpy(),d.detach().numpy(), color='k', label="$u$")
-ax.plot(x.detach().numpy(),eps.detach().numpy(), color='k', linestyle='--', label=r"$\\varepsilon$")
+ax.plot(x.detach().numpy(),eps.detach().numpy(), color='k', linestyle='--', label=r"$\varepsilon$")
 
 ax.legend()
 fig.tight_layout()
