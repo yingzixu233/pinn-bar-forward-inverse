@@ -60,7 +60,7 @@ class TestPhysicsInformed(unittest.TestCase):
         self.assertAlmostEqual(
             costTest,
             9765.3418,
-            places=4)
+            delta=9765.3418 * 1e-6)  # relative: float32 sums differ by a few ulps across CPUs
 
     def testTrain(self):
         self.testModel.model[0].weight.data = torch.ones(20, 2) * 22

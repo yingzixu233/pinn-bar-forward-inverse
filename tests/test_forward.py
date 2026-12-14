@@ -40,7 +40,7 @@ class TestPhysicsInformed(unittest.TestCase):
         self.assertAlmostEqual(
             costTest[0].detach().numpy()[0],
             130680.52,
-            places=2)
+            delta=130680.52 * 1e-6)  # relative: float32 sums differ by a few ulps across CPUs
         self.assertAlmostEqual(
             costTest[1].detach().numpy()[0],
             404.0,
