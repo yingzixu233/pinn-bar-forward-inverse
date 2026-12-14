@@ -1,0 +1,13 @@
+[project]
+name = "pinn-bar"
+version = "1.0.0"
+description = "Physics-informed neural networks for the 1-D bar equation (forward and inverse)"
+requires-python = ">=3.9"
+dependencies = ["torch>=2.0", "numpy", "matplotlib"]
+
+[tool.setuptools]
+packages = ["pinn_bar"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

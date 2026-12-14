@@ -22,7 +22,7 @@ ny = 5
 
 x = torch.linspace(-1,1,nx,requires_grad=True)
 y = torch.linspace(-1,1,ny,requires_grad=True)
-x, y = torch.meshgrid(x, y)
+x, y = torch.meshgrid(x, y, indexing='ij')
 
 #displacement
 d = torch.cat((u(x,y).unsqueeze(0),v(x,y).unsqueeze(0)),0)
@@ -66,8 +66,8 @@ import matplotlib.pyplot as plt
 fig = plt.figure(figsize=(8,8))
 ax = [fig.add_subplot(5,2,i+1) for i in range(10)]
 
-title = ["$u$","$v$","$-(\\nabla \\sigma)_{1}$","$-(\\nabla \\sigma)_{2}$","$\epsilon_{11}$","$\sigma_{11}$",
-          "$\epsilon_{22}$","$\sigma_{22}$","$\epsilon_{12}$","$\sigma_{12}$"]
+title = ["$u$","$v$",r"$-(\nabla \sigma)_{1}$",r"$-(\nabla \sigma)_{2}$",r"$\epsilon_{11}$",r"$\sigma_{11}$",
+          r"$\epsilon_{22}$",r"$\sigma_{22}$",r"$\epsilon_{12}$",r"$\sigma_{12}$"]
 data = [d[0],d[1],f[0],f[1],eps[0,0],sig[0,0],eps[1,1],sig[1,1],eps[0,1],sig[0,1]]
 i = 0
 for a in ax:

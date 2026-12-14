@@ -1,6 +1,6 @@
 import numpy as np
 import unittest
-import LinearRegression
+from basics.regression import linear_regression as LinearRegression
 
 
 class TestLinearRegression(unittest.TestCase):
@@ -54,4 +54,5 @@ class TestLinearRegression(unittest.TestCase):
         )
 
 
-unittest.main()    # Run the unittest. 
+if __name__ == '__main__':
+    unittest.main()

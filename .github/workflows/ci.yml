@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (CPU PyTorch)
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy matplotlib pytest
+
+      - name: Unit tests
+        run: python -m pytest -v
+
+      - name: Run the warm-up scripts
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python basics/autograd/plane_stress_quad_element.py
+          python basics/autograd/perceptron_1d_bar.py
+          python basics/autograd/linear_layer_2d_plane_stress.py
+          python basics/regression/example_linear.py > /dev/null
+          python basics/regression/example_polynomial.py > /dev/null
+
+      - name: Train the PINNs and draw the README figure
+        run: python scripts/make_figures.py figures-ci | tail -30
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: figures
+          path: figures-ci/

@@ -1,5 +1,5 @@
 import numpy as np
-import LinearRegression
+import linear_regression as LinearRegression
 
 
 np.random.seed(100)    # Generate the data.

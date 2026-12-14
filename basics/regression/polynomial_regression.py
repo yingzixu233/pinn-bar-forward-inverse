@@ -73,8 +73,3 @@ class HigherOrderRegression:
 
         ax.legend()
         plt.show()    # Plot the data.
-        
-    
-
-
-

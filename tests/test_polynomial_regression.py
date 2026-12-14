@@ -1,6 +1,6 @@
 import numpy as np
 import unittest
-import HigherOrderRegression
+from basics.regression import polynomial_regression as HigherOrderRegression
 
 
 class TestHigherOrderRegression(unittest.TestCase):
@@ -82,4 +82,5 @@ class TestHigherOrderRegression(unittest.TestCase):
         )
 
 
-unittest.main()    # Run the unittest.   
+if __name__ == '__main__':
+    unittest.main()

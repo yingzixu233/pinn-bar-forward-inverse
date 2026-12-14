@@ -1,9 +1,8 @@
-from PhysicsInformed import PhysicsInformedBarModel
+from pinn_bar import PhysicsInformedBarModel
 import numpy as np
 import torch
 import unittest
-import utilities
-import torch
+from pinn_bar import utilities
 
 
 class TestPhysicsInformed(unittest.TestCase):
@@ -69,4 +68,5 @@ class TestPhysicsInformed(unittest.TestCase):
             places=3)
 
 
-unittest.main()  # Run the unittest. 
+if __name__ == "__main__":
+    unittest.main()

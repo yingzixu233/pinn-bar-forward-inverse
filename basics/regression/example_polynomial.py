@@ -1,5 +1,5 @@
 import numpy as np
-import HigherOrderRegression
+import polynomial_regression as HigherOrderRegression
 
 
 np.random.seed(10)    # Generate the data.
@@ -23,10 +23,3 @@ HigherOrderModel = HigherOrderRegression.HigherOrderRegression(
 
 HigherOrderModel.train(10000, 1e-1)
 HigherOrderModel.plotFittedModel()
-
-
-
-
-
-
-

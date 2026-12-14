@@ -48,7 +48,3 @@ class LinearRegression:
 
         ax.legend()
         plt.show()     # Plot the data.
-
-
-
-
