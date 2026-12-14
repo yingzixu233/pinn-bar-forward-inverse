@@ -1,0 +1,37 @@
+{
+  "forward_lecture": {
+    "relative_L2_error_u": 0.0018756295321509242,
+    "epochs": [
+      [
+        "Adam",
+        6000
+      ]
+    ]
+  },
+  "forward_tapered": {
+    "relative_L2_error_u": 0.014164214953780174,
+    "epochs": [
+      [
+        "Adam",
+        6000
+      ],
+      [
+        "LBFGS",
+        600
+      ]
+    ]
+  },
+  "inverse": {
+    "relative_L2_error_EA": 0.00018007331527769566,
+    "epochs": [
+      [
+        "Adam",
+        10000
+      ],
+      [
+        "LBFGS",
+        500
+      ]
+    ]
+  }
+}
