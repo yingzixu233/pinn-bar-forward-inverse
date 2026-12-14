@@ -5,6 +5,11 @@ import matplotlib.pyplot as plt
 from . import utilities
 
 
+def _scalar(value):
+    """Plain float of a cost term (tensor or number) for the history arrays."""
+    return value.detach().item() if torch.is_tensor(value) else float(value)
+
+
 class PhysicsInformedBarModel:
     """Forward problem: learn the displacement u(x) of a bar from  d/dx(E A du/dx) + p = 0.
 
@@ -111,9 +116,9 @@ class PhysicsInformedBarModel:
             total_cost = differential_equation_cost + boundary_condition_cost
 
             # Add energy values to history
-            self.differential_equation_cost_history[i] += float(differential_equation_cost)
-            self.boundary_condition_cost_history[i] += float(boundary_condition_cost)
-            self.total_cost_history[i] += float(total_cost)
+            self.differential_equation_cost_history[i] += _scalar(differential_equation_cost)
+            self.boundary_condition_cost_history[i] += _scalar(boundary_condition_cost)
+            self.total_cost_history[i] += _scalar(total_cost)
 
             # Print training state
             self.printTrainingState(i, epochs)

@@ -4,6 +4,11 @@ import matplotlib.pyplot as plt
 
 from . import utilities
 
+
+def _scalar(value):
+    """Plain float of a cost term (tensor or number) for the history arrays."""
+    return value.detach().item() if torch.is_tensor(value) else float(value)
+
 class InversePhysicsInformedBarModel:
     """
     A class used for the definition of the data driven approach for Physics Informed Models for one dimensional bars. 
@@ -88,8 +93,8 @@ class InversePhysicsInformedBarModel:
             total_cost = differential_equation_cost
 
             # Add energy values to history
-            self.differential_equation_cost_history[i] += float(differential_equation_cost)
-            self.total_cost_history[i] += float(total_cost)
+            self.differential_equation_cost_history[i] += _scalar(differential_equation_cost)
+            self.total_cost_history[i] += _scalar(total_cost)
 
             # Print training state
             self.printTrainingState(i, epochs)
